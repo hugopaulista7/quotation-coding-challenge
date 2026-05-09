@@ -1,0 +1,47 @@
+<div
+  class="flex flex-col justify-start items-start rounded-sm p-3"
+  [class.border]="showBorder"
+  [class.border-slate-400]="showBorder"
+>
+  <label [for]="name" class="text-sm text-slate-700 font-medium mb-3">{{ label }}</label>
+
+  <div class="flex justify-start items-center">
+    <input
+      [type]="type"
+      [name]="name"
+      [(ngModel)]="currentValue"
+      class="w-full border-b border-slate-400 focus:ring-0 focus:outline-0"
+    />
+
+    <div
+      class="bg-slate-600 py-2 text-xs ml-3 px-4 flex items-center justify-center rounded-sm text-white"
+      (click)="add()"
+    >
+      Add
+    </div>
+  </div>
+  @if (description) {
+    <span class="text-slate-500 text-[10px] mt-2">{{ description }}</span>
+  }
+
+  <div class="grid grid-cols-6 gap-3 mt-3">
+    @for (item of list; track $index) {
+      <div class="flex justify-start items-center bg-slate-200 rounded-sm p-2">
+        <span class="text-sm text-slate-500 mr-3">{{ item }}</span>
+        <span
+          class="text-slate-400 hover:text-slate-900 hover:font-bold cursor-pointer"
+          (click)="remove(item)"
+          >X</span
+        >
+      </div>
+    }
+  </div>
+
+  @if (control.invalid && control.touched) {
+    <div class="flex flex-col justify-start items-start space-y-1">
+      @for (item of errors; track $index) {
+        <span class="text-red-400 text-2xs">{{ item }}</span>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,25 @@
+<table class="mt-3 border-t border-slate-400 w-full">
+  <thead class="border-slate-400 border-b p-3 mb-3">
+    <tr>
+      <th scope="col">Quotation ID</th>
+      <th scope="col">Currency ID</th>
+      <th scope="col">Total</th>
+    </tr>
+  </thead>
+
+  <tbody class="w-full p-3">
+    @if (!hasQuotations()) {
+      <div class="text-sm text-slate-600 w-full flex items-center justify-center p-6">
+        No quotations found!
+      </div>
+    }
+
+    @for (item of quotations$ | async; track $index) {
+      <tr class="p-3 mb-3">
+        <td class="text-center">{{ item.quotation_id }}</td>
+        <td class="text-center">{{ item.currency_id }}</td>
+        <td class="text-center">{{ item.total }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
